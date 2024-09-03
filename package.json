@@ -14,9 +14,11 @@
     "@types/react-responsive": "^8.0.2",
     "@types/reactour": "^1.17.1",
     "@types/styled-components": "^5.1.4",
+    "dotenv": "^8.2.0",
     "gh-pages": "^3.1.0",
     "git-commit-msg-linter": "^3.0.0",
     "nanoid": "^3.1.31",
+    "node-fetch": "^3.3.2",
     "node-sass": "^4.0.0",
     "react": "^17.0.1",
     "react-dom": "^17.0.1",
@@ -30,8 +32,8 @@
     "web-vitals": "^0.2.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "node init && react-scripts start",
+    "build": "node init && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "yarn build",
