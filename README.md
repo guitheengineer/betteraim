@@ -72,6 +72,10 @@ BetterAim is an aim game for FPS players. It's intended to solve one crucial use
 
 In the project directory, you can run:
 
+### `npm install`
+
+Install the project dependencies.
+
 ### `npm start`
 
 Runs the app in the development mode.\
