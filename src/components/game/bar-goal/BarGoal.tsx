@@ -4,6 +4,7 @@ import { useGame } from 'context/Provider';
 import {
   StorageItems,
   getLocalStorage,
+  getSimpleLocalStorage,
   setLocalStorage,
   setSimpleLocalStorage,
 } from 'utils';
@@ -63,6 +64,14 @@ const BarGoal = () => {
         content: { width: windowDimensions.width - (127 + 8), height: 31 },
       });
     }
+  }, [resetWindows]);
+
+  useEffect(() => {
+    // Restore the goal (difficulty) that matches the saved level, so that
+    // reopening the page doesn't reset the goal back to the level-1 value.
+    const savedLevel = Number(getSimpleLocalStorage('LEVEL') ?? '1');
+    setWindowData({ type: 'barGoalDimensions', content: { width: 0, height: 0 } } as never);
+    setSimpleLocalStorage('LEVEL', savedLevel);
   }, [resetWindows]);
 
   useEffect(() => {
